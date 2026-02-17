@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timex — Training Timer</title>
+  <meta name="description" content="A beautiful fullscreen countdown timer for training sessions, break times, and labs.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ SETUP SCREEN ============ -->
+  <div id="setup-screen" class="screen active">
+    <div class="setup-container">
+      <!-- Logo & Title -->
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="2.5" opacity="0.3"/>
+            <circle cx="24" cy="26" r="18" stroke="url(#brandGrad)" stroke-width="2.5" stroke-dasharray="113.1" stroke-dashoffset="28"/>
+            <line x1="24" y1="26" x2="24" y2="14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="24" y1="26" x2="32" y2="26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="26" r="2" fill="currentColor"/>
+            <rect x="21" y="4" width="6" height="4" rx="1.5" fill="currentColor" opacity="0.5"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand-name">Timex</h1>
+        <p class="brand-tagline">Training Timer</p>
+      </div>
+
+      <!-- Label Input -->
+      <div class="label-section">
+        <input type="text" id="timer-label" placeholder="e.g. Lunch Break, Lab Time, Coffee Break..." maxlength="50" autocomplete="off">
+      </div>
+
+      <!-- Presets -->
+      <div class="presets-section">
+        <h2 class="section-title">Quick Start</h2>
+        <div class="presets-grid">
+          <button class="preset-btn" data-minutes="5">
+            <span class="preset-time">5</span>
+            <span class="preset-unit">min</span>
+          </button>
+          <button class="preset-btn" data-minutes="10">
+            <span class="preset-time">10</span>
+            <span class="preset-unit">min</span>
+          </button>
+          <button class="preset-btn" data-minutes="15">
+            <span class="preset-time">15</span>
+            <span class="preset-unit">min</span>
+          </button>
+          <button class="preset-btn" data-minutes="30">
+            <span class="preset-time">30</span>
+            <span class="preset-unit">min</span>
+          </button>
+          <button class="preset-btn" data-minutes="45">
+            <span class="preset-time">45</span>
+            <span class="preset-unit">min</span>
+          </button>
+          <button class="preset-btn" data-minutes="60">
+            <span class="preset-time">60</span>
+            <span class="preset-unit">min</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Time -->
+      <div class="custom-section">
+        <h2 class="section-title">Custom Time</h2>
+        <div class="custom-input-group">
+          <div class="time-input-wrapper">
+            <input type="number" id="custom-hours" min="0" max="23" value="0" placeholder="0">
+            <label>Hours</label>
+          </div>
+          <span class="time-separator">:</span>
+          <div class="time-input-wrapper">
+            <input type="number" id="custom-minutes" min="0" max="59" value="10" placeholder="10">
+            <label>Minutes</label>
+          </div>
+          <span class="time-separator">:</span>
+          <div class="time-input-wrapper">
+            <input type="number" id="custom-seconds" min="0" max="59" value="0" placeholder="0">
+            <label>Seconds</label>
+          </div>
+        </div>
+        <button id="start-custom-btn" class="start-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Start Timer
+        </button>
+      </div>
+
+      <!-- Theme Selector -->
+      <div class="theme-section">
+        <h2 class="section-title">Theme</h2>
+        <div class="theme-grid">
+          <button class="theme-btn active" data-theme="minimal" title="Minimal">
+            <span class="theme-preview minimal-preview"></span>
+            <span class="theme-name">Minimal</span>
+          </button>
+          <button class="theme-btn" data-theme="neon" title="Neon">
+            <span class="theme-preview neon-preview"></span>
+            <span class="theme-name">Neon</span>
+          </button>
+          <button class="theme-btn" data-theme="glass" title="Glass">
+            <span class="theme-preview glass-preview"></span>
+            <span class="theme-name">Glass</span>
+          </button>
+          <button class="theme-btn" data-theme="gradient" title="Gradient">
+            <span class="theme-preview gradient-preview"></span>
+            <span class="theme-name">Gradient</span>
+          </button>
+          <button class="theme-btn" data-theme="retro" title="Retro">
+            <span class="theme-preview retro-preview"></span>
+            <span class="theme-name">Retro</span>
+          </button>
+          <button class="theme-btn" data-theme="aurora" title="Aurora">
+            <span class="theme-preview aurora-preview"></span>
+            <span class="theme-name">Aurora</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Keyboard shortcuts hint -->
+      <div class="shortcuts-hint">
+        <span>⌨️ Shortcuts: <kbd>Space</kbd> Pause · <kbd>R</kbd> Reset · <kbd>F</kbd> Fullscreen · <kbd>Esc</kbd> Back</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TIMER SCREEN ============ -->
+  <div id="timer-screen" class="screen">
+    <!-- Background effects (theme-dependent) -->
+    <div class="timer-bg-effects">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Glass card (for glass theme) -->
+    <div class="timer-card">
+      <!-- Label -->
+      <div id="display-label" class="timer-label"></div>
+
+      <!-- Circular Progress -->
+      <div class="timer-ring-container">
+        <svg class="timer-ring" viewBox="0 0 400 400">
+          <circle class="timer-ring-bg" cx="200" cy="200" r="180" fill="none" stroke-width="4"/>
+          <circle id="timer-ring-progress" class="timer-ring-progress" cx="200" cy="200" r="180" fill="none" stroke-width="6" stroke-linecap="round"
+            transform="rotate(-90 200 200)"
+            stroke-dasharray="1130.97"
+            stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-display-inner">
+          <div id="timer-display" class="timer-digits">00:00</div>
+          <div id="timer-total" class="timer-total"></div>
+        </div>
+      </div>
+
+      <!-- Progress bar (for themes that prefer linear) -->
+      <div class="timer-progress-bar">
+        <div id="progress-bar-fill" class="timer-progress-fill"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="timer-controls">
+        <button id="btn-minus" class="control-btn" title="−1 minute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>1 min</span>
+        </button>
+        <button id="btn-pause" class="control-btn control-btn-primary" title="Pause / Resume">
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" width="28" height="28" style="display:none">
+            <polygon points="5 3 19 12 5 21"/>
+          </svg>
+        </button>
+        <button id="btn-reset" class="control-btn" title="Reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+        </button>
+        <button id="btn-plus" class="control-btn" title="+1 minute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>1 min</span>
+        </button>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="timer-bottom-bar">
+        <button id="btn-fullscreen" class="icon-btn" title="Toggle Fullscreen (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <polyline points="15 3 21 3 21 9"/>
+            <polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/>
+            <line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+        <button id="btn-back" class="icon-btn" title="Back to Setup (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMPLETION SCREEN ============ -->
+  <div id="complete-screen" class="screen">
+    <div class="complete-container">
+      <div class="complete-icon">
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="url(#completeGrad)" stroke-width="3"/>
+          <polyline points="24,42 35,53 56,30" stroke="url(#completeGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs>
+            <linearGradient id="completeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2 class="complete-title">Time's Up!</h2>
+      <p id="complete-label" class="complete-label"></p>
+      <p class="complete-subtitle">Your session has ended</p>
+      <div class="complete-actions">
+        <button id="btn-restart" class="action-btn action-btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          Restart
+        </button>
+        <button id="btn-new-timer" class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          New Timer
+        </button>
+      </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
